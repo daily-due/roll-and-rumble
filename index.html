@@ -98,10 +98,18 @@ body {
 #status-progress::-webkit-progress-value{background:linear-gradient(90deg,#ff6839,#ffe524);border-radius:6px;}
 #canvas {touch-action:none;}
 body {overscroll-behavior:none; user-select:none;}
+#studio {position:absolute; bottom:2.7%; z-index:2; color:#fff; font:600 clamp(12px,2.2vh,18px)/1.2 system-ui,sans-serif; text-decoration:none; text-shadow:0 2px 2px #160e2d}
+#studio:hover,#studio:focus-visible {text-decoration:underline}
+#studio b {color:#ff8fc0; font-weight:900; letter-spacing:.035em}
+#studio b+b {color:#ffd45a}
 </style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
+	<meta name="author" content="Daily Due">
+		<meta name="copyright" content="© 2026 Daily Due. All rights reserved.">
+		<meta name="description" content="Roll &amp; Rumble by Daily Due. Knock rivals off four arenas or race banked tracks in a Grand Prix with up to twenty rollers.">
+		<link rel="author" href="https://dailydue.net/">
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -113,6 +121,7 @@ body {overscroll-behavior:none; user-select:none;}
 		</noscript>
 
 		<div id="status">
+			<a id="studio" href="https://dailydue.net/" target="_blank" rel="noopener noreferrer" aria-label="A Daily Due game, visit dailydue.net">a <b>DAILY</b> <b>DUE</b> game</a>
 			<img id="status-splash" class="show-image--true fullsize--false use-filter--true" src="rr-logo.png" alt="Roll & Rumble">
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
@@ -120,11 +129,11 @@ body {overscroll-behavior:none; user-select:none;}
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":10961964,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":13169480,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 const loadPack = engine.preloadFile.bind(engine);
-const packURL = 'index.pck?v=80a081f781ff';
+const packURL = 'index.pck?v=988cbfc3ad78';
 GODOT_CONFIG.fileSizes[packURL] = GODOT_CONFIG.fileSizes['index.pck'];
 engine.preloadFile = (src, dst) => loadPack(src === 'index.pck' ? packURL : src, dst);
 
